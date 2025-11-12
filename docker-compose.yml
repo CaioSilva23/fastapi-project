@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/app
+    environment:
+      DATABASE_URL: "sqlite:///./foo.db"
+      LOG_LEVEL: "INFO"
+      FASTAPI_RELOAD: "True"
+    command: uvicorn mac.main:app --reload --host 0.0.0.0 --port 8080
+    ports:
+      - "8080:8080"
+    networks:
+      - backend
+
+  # Descomente se precisar de PostgreSQL
+  # postgres:
+  #   image: postgres:15
+  #   environment:
+  #     POSTGRES_USER: user
+  #     POSTGRES_PASSWORD: password
+  #     POSTGRES_DB: mydatabase
+  #   volumes:
+  #     - pgdata:/var/lib/postgresql/data
+  #   ports:
+  #     - "5432:5432"
+  #   networks:
+  #     - backend
+
+networks:
+  backend:
+    driver: bridge
+
+# volumes:
+#   pgdata:
